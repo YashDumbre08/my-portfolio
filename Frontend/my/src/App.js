@@ -85,8 +85,8 @@ export default function App() {
           </div>
           <div className="hero-text">
             <h1>Welcome!</h1>
-            <h2>I am Yash Dumbre, a <span className="cyan-text">MERN Stack Developer</span> based in Mumbai, Maharashtra, India.</h2>
-            <p>I'm a full-stack developer from Mumbai with a passion for learning and growing!</p>
+            <h2>I am Yash Dumbre, a <span className="cyan-text">MERN Stack Developer and an ML Enthusiast</span> based in Mumbai, Maharashtra, India.</h2>
+            <p><h3>I'm a software developer and currently a Computer Science Student with a passion for learning and growing!</h3></p>
             <button className="resume-download">My Resume</button>
           </div>
         </div>
@@ -96,7 +96,7 @@ export default function App() {
       <section id="about" className="section about-area">
         <h2 className="section-title">About Me</h2>
         <div className="about-card">
-          <p>I am a Fresher MERN Stack Developer with a strong foundation in building dynamic, responsive web applications using MongoDB, Express.js, React.js, and Node.js...</p>
+          <p><h2>I am a dedicated MERN Stack Developer and an ML Enthusiast with a passion for building scalable and user-centric web and ML applications. Having a strong foundation in MongoDB, Express.js, React, and Node.js, I enjoy turning complex problems into simple, beautiful, and intuitive designs. As a fresher based in Mumbai, I am constantly learning new technologies to stay at the forefront of the industry and am ready to contribute to impactful projects.</h2></p>
         </div>
       </section>
 
@@ -116,10 +116,10 @@ export default function App() {
       <section id="projects" className="section">
         <h2 className="section-title">Projects</h2>
         <div className="projects-grid">
-          <ProjectCard title="Inspiring Minds" desc="Educational Platform" />
-          <ProjectCard title="Movie Dashboard" desc="React & API Project" />
-          <ProjectCard title="Cyber Lost Human" desc="Dark UI Design" />
-          <ProjectCard title="Bicycle Agency" desc="E-commerce Layout" />
+          <ProjectCard title="Virtual Bank Management System" desc="Banking system using JAVA" img="/image.png" />
+          <ProjectCard title="Movie Recommender" desc="ML Project" img="/image copy.png"/>
+          <ProjectCard title="Weather App" desc="Weather prediction using MERN" img="/image2.jpg" />
+          <ProjectCard title="Travel Planner App" desc="Travel Planner and Iternary Maker using MERN Stack" img="/image3.jpg"/>
         </div>
       </section>
 
