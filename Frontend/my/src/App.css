@@ -1,0 +1,246 @@
+:root {
+  --bg-dark: #0a0e14;
+  --cyan: #00e5ff;
+  --purple: #9d50bb;
+  --text-white: #ffffff;
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, rgba(0, 229, 255, 0) 70%);
+  border-radius: 50%;
+  pointer-events: none; /* Crucial: allows you to click buttons through the light */
+  transform: translate(-50%, -50%); /* Centers the glow on the cursor tip */
+  z-index: 9999;
+  transition: width 0.3s, height 0.3s; /* Smooth scaling if you want it to react */
+}
+
+* { box-sizing: border-box; scroll-behavior: smooth; }
+body { margin: 0; background-color: var(--bg-dark); color: white; font-family: 'Inter', sans-serif; }
+
+/* --- Navbar --- */
+.navbar {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  /* Increased padding (top/bottom) from 20px to 35px */
+  padding: 20px 8% 20px 18%; 
+  background: rgba(3, 19, 40, 0.98);
+  position: fixed; 
+  width: 100%; 
+  z-index: 1000; 
+  top: 0;
+  border-bottom: 1px solid rgba(4, 11, 12, 0.1); /* Optional: adds a subtle glow line */
+}
+
+.nav-links {
+  display: flex;
+  flex: 1;               
+  justify-content: right; 
+  gap: 80px;             
+}
+
+.nav-links a { 
+  color: white; 
+  text-decoration: none;
+  font-size: 1.2rem; /* Increased from default */
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-logo {
+  font-size: 2rem; 
+}
+
+.nav-links a:hover { color: var(--cyan); }
+
+.feedback-btn { 
+  background: linear-gradient(90deg, var(--purple), var(--cyan)); 
+  border: none; 
+  padding: 12px 28px; /* Bigger button padding */
+  border-radius: 25px; 
+  color: white; 
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* --- Hero Section --- */
+.hero-section { 
+  height: 100vh; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  padding: 0 20px; 
+}
+
+.hero-content { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  gap: 80px; 
+  max-width: 1200px;
+  width: 100%;
+}
+
+.hero-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* Centering the text block itself */
+  align-items: center;    
+  /* Centering the text inside the lines */
+  text-align: center;     
+  justify-content: center;
+}
+
+.hero-text h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.hero-text p {
+  max-width: 500px; /* Limits width so the text looks like a neat block */
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+}
+
+.profile-wrapper {
+  width: 320px; 
+  height: 320px; 
+  border-radius: 50%; 
+  border: 5px solid var(--cyan); 
+  box-shadow: 0 0 30px var(--cyan);
+  overflow: hidden;
+}
+
+.profile-img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  object-position: center 15%; /* Keeps your hair visible */
+}
+
+.cyan-text { color: var(--cyan); }
+
+.resume-download { 
+  background: var(--cyan); 
+  color: black; 
+  border: none; 
+  padding: 12px 30px; 
+  border-radius: 25px; 
+  font-weight: bold; 
+  margin-top: 20px; 
+  cursor: pointer;
+}
+
+/* --- Global Section Titles --- */
+.section-title { 
+  font-size: 3rem; 
+  margin: 100px auto 40px auto; 
+  text-transform: uppercase;
+  text-align: center; 
+  width: 100%; 
+  display: block; 
+}
+
+/* --- About Section --- */
+.about-card p {
+  max-width: 800px;    
+  margin: 0 auto;      
+  text-align: center;  
+  line-height: 1.8;    
+}
+
+/* --- Skills Section --- */
+.skills-container { 
+  max-width: 600px; 
+  margin: 0 auto; /* Centered instead of 10% left margin */
+}
+
+.progress-bg { background: #1a1f26; height: 12px; border-radius: 10px; margin: 10px 0 25px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--cyan)); border-radius: 10px; }
+
+/* --- Projects Grid --- */
+.projects-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+  gap: 25px; 
+  padding: 0 10%; 
+}
+
+.project-card { position: relative; border-radius: 15px; overflow: hidden; height: 220px; }
+.project-card img { width: 100%; height: 100%; object-fit: cover; }
+.project-overlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.7); display: flex; flex-direction: column;
+  justify-content: center; align-items: center; opacity: 0; transition: 0.3s;
+}
+.project-card:hover .project-overlay { opacity: 1; }
+
+/* --- Contact Section --- */
+.contact-container { 
+  display: flex; 
+  flex-direction: row; 
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 50px; 
+  padding: 80px 10%; 
+}
+
+.contact-info { flex: 1; }
+.contact-info h2 { font-size: 2.5rem; margin-bottom: 20px; }
+.contact-info p {
+  display: flex;
+  align-items: center;
+  gap: 15px; 
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.contact-info svg {
+  color: var(--cyan); 
+  filter: drop-shadow(0 0 5px var(--cyan)); 
+}
+
+.contact-form-box { 
+  background: var(--cyan); 
+  padding: 40px; 
+  border-radius: 15px; 
+  flex: 1.5; 
+  color: #000; 
+  display: flex; 
+  flex-direction: column;
+}
+
+.contact-form-box label { font-weight: bold; margin-bottom: 5px; }
+
+.contact-form-box input, 
+.contact-form-box textarea {
+  background: #000; 
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  color: white; 
+  padding: 12px; 
+  margin: 8px 0 20px; 
+  border-radius: 5px;
+  width: 100%;
+}
+
+.send-btn { 
+  background: #000; 
+  color: var(--cyan); 
+  border: none; 
+  padding: 15px; 
+  border-radius: 5px; 
+  cursor: pointer; 
+  font-weight: bold; 
+  transition: 0.3s;
+}
+
+.send-btn:hover {
+  background: #222;
+  transform: translateY(-2px);
+}
